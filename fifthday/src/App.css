@@ -1,0 +1,152 @@
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  background: #0c0f13; /* deep premium background */
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  color: #f5f5f5;
+}
+
+/* ===== App Container ===== */
+.App {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3vw;
+}
+
+.App h1 {
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+  color: #eaeaea;
+}
+
+/* ===== Slider Container ===== */
+.image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  aspect-ratio: 16 / 9;   /* consistent frame */
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+  background: #111;
+}
+
+/* ===== Image Styling ===== */
+.image-slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* ensures uniform fit */
+  object-position: center;
+  transition: transform 0.8s ease, opacity 0.6s ease;
+}
+
+.image-slider img:hover {
+  transform: scale(1.02); /* subtle zoom for premium feel */
+}
+
+/* ===== Navigation Buttons ===== */
+.image-slider button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+
+  /* wider rectangle shape */
+  width: 100px;   /* adjust as you like */
+  height: 48px;
+
+  /* softer corners */
+  border-radius: 15%;
+
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+
+  transition: background 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+
+/* Left button */
+.image-slider button:first-of-type {
+  left: 24px;
+}
+
+/* Right button */
+.image-slider button:last-of-type {
+  right: 24px;
+}
+
+/* Hover & Focus States */
+.image-slider button:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-50%) scale(1.12);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+}
+
+.image-slider button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(229, 196, 107, 0.6); /* gold ring */
+}
+
+/* ===== Optional Indicators (dots) ===== */
+.slider-dots {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.slider-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  transition: background 0.3s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.slider-dots span.active {
+  background: #e5c46b; /* refined gold accent */
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px rgba(229,196,107,0.25);
+}
+
+/* ===== Responsive Tweaks ===== */
+@media (max-width: 900px) {
+  .image-slider {
+    aspect-ratio: 4 / 3;
+  }
+  .image-slider button {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .image-slider {
+    aspect-ratio: 3 / 2;
+  }
+  .image-slider button {
+    width: 46px;
+    height: 46px;
+    font-size: 16px;
+  }
+}
